@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">LZW 符号の詰め方 (画像 1 の 2 バイト 84 51, 最小符号長 2)</text>
+  <text x="20" y="46" fill="#666" font-size="11">符号は各バイトの下位ビット (ビット 0) から順に詰める。符号長は 最小符号長 + 1 = 3 ビットから始まる</text>
+  <g fill="#222" font-size="12">
+    <text x="20" y="80">バイト</text>
+    <text x="20" y="122">ビット</text>
+    <text x="20" y="164">符号</text>
+  </g>
+  <g stroke="#333">
+    <rect x="100" y="60" width="320" height="30" fill="#e8e8e8"/>
+    <rect x="420" y="60" width="320" height="30" fill="#e8e8e8"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-family="monospace">
+    <text x="260" y="80">84 = 1000 0100</text>
+    <text x="580" y="80">51 = 0101 0001</text>
+  </g>
+  <g fill="#666" font-size="10" text-anchor="middle">
+    <text x="120" y="104">b0</text><text x="160" y="104">b1</text><text x="200" y="104">b2</text><text x="240" y="104">b3</text>
+    <text x="280" y="104">b4</text><text x="320" y="104">b5</text><text x="360" y="104">b6</text><text x="400" y="104">b7</text>
+    <text x="440" y="104">b0</text><text x="480" y="104">b1</text><text x="520" y="104">b2</text><text x="560" y="104">b3</text>
+    <text x="600" y="104">b4</text><text x="640" y="104">b5</text><text x="680" y="104">b6</text><text x="720" y="104">b7</text>
+  </g>
+  <g stroke="#333">
+    <rect x="100" y="108" width="120" height="24" fill="#ffe2e2"/>
+    <rect x="220" y="108" width="120" height="24" fill="#cfe3ff"/>
+    <rect x="340" y="108" width="120" height="24" fill="#d6f0d0"/>
+    <rect x="460" y="108" width="120" height="24" fill="#cfe3ff"/>
+    <rect x="580" y="108" width="160" height="24" fill="#ffe2e2"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-family="monospace">
+    <text x="120" y="125">0</text><text x="160" y="125">0</text><text x="200" y="125">1</text>
+    <text x="240" y="125">0</text><text x="280" y="125">0</text><text x="320" y="125">0</text>
+    <text x="360" y="125">0</text><text x="400" y="125">1</text><text x="440" y="125">1</text>
+    <text x="480" y="125">0</text><text x="520" y="125">0</text><text x="560" y="125">0</text>
+    <text x="600" y="125">1</text><text x="640" y="125">0</text><text x="680" y="125">1</text>
+    <text x="720" y="125">0</text>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="160" y="160">4</text><text x="160" y="176">クリア</text>
+    <text x="280" y="160">0</text><text x="280" y="176">画素 0 = 0</text>
+    <text x="400" y="160">6</text><text x="400" y="176">画素 1,2 = 0 0</text>
+    <text x="520" y="160">0</text><text x="520" y="176">画素 3 = 0</text>
+    <text x="660" y="160">5</text><text x="660" y="176">終わり (4 ビット)</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="212">符号の値は、読んだビットの最初のものを最下位として組み立てる (b2 b1 b0 = 1 0 0 → 4)</text>
+    <text x="20" y="232">最小符号長 2 なので、0〜3 が色の番号、4 がクリア符号、5 が終わりの符号。6 からが辞書に足す列</text>
+    <text x="20" y="252">符号 6 はまだ辞書に無い (読む途中で作られる)。この場合は「前の列 + 前の列の先頭」= 0 0 になる</text>
+    <text x="20" y="272">IO_GIF の dumpLZWCode() は画素の数 (2×2 = 4) で止まるので、最後の終わりの符号 5 は表示しない</text>
+    <text x="20" y="292">3 つ目の符号 0 で辞書の次の番号が 8 になり、符号長が 4 ビットに増える (最大 12 ビット)</text>
+  </g>
+</svg>
