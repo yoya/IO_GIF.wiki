@@ -281,6 +281,23 @@ IO_GIF の `gifdump.php -z` は、この解読を 1 符号ずつ表示します�
 
 詳しくは [[設計|Design]] の「既知の制限」にあります。
 
+## 255 バイト境界をまたぐ LZW 辞書
+
+GIF の画像データには二種類の区切りがある。外側のサブブロックには 1 バイトの長さが付き、最大 255 バイト。内側の LZW コードは可変ビット長で、コードの途中にサブブロック境界が来てもよい。次の長さバイトを取り除いて、残ったビットと次のデータをつなぐ。
+
+`anim.gif` の第 1 画像は 40 × 40 画素。生成コードは途中で Clear code を発行し、圧縮データを複数のサブブロックに分ける。辞書とコード幅を初期化するのは Clear code。サブブロックの切り替わりではビットバッファも辞書も引き継ぐ。逆に LZW の End of Information を読んだあと、外側には長さ 0 の終端サブブロックが残る。
+
+```mermaid
+flowchart TD
+A["長さ付きサブブロック"] --> B["データ部だけ連結"]
+B --> C{"LZW コード"}
+C -->|Clear| D["辞書とコード幅を初期化"]
+C -->|通常| E["画素インデックスを復号"]
+C -->|EOI| F["画像の符号列が終了"]
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_GIF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_GIF/blob/master/tests/run.php)
+
 ## 仕様
 
 - [GRAPHICS INTERCHANGE FORMAT Version 89a](https://www.w3.org/Graphics/GIF/spec-gif89a.txt) (CompuServe, 1990 年 7 月 31 日付の文書)
