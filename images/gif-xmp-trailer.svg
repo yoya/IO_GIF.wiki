@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="sans-serif" font-size="12">
+  <rect width="800" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">XMP の Application 拡張と 258 バイトのマジックトレーラ</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c33"/></marker></defs>
+  <rect x="20" y="50" width="90" height="34" fill="#eeeeee" stroke="#333"/><text x="65.0" y="72" text-anchor="middle" font-family="monospace" fill="#222">21 FF 0B</text>
+  <rect x="110" y="50" width="120" height="34" fill="#fde3c0" stroke="#333"/><text x="170.0" y="72" text-anchor="middle" font-family="monospace" fill="#222">XMP Data XMP</text>
+  <rect x="230" y="50" width="260" height="34" fill="#d6f0d0" stroke="#333"/><text x="360.0" y="72" text-anchor="middle" font-family="monospace" fill="#222">XMP パケット (UTF-8、00 を含まない)</text>
+  <rect x="490" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="505" y="72" text-anchor="middle" font-family="monospace" fill="#222">01</text>
+  <rect x="520" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="535" y="72" text-anchor="middle" font-family="monospace" fill="#222">FF</text>
+  <rect x="550" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="565" y="72" text-anchor="middle" font-family="monospace" fill="#222">FE</text>
+  <rect x="580" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="595" y="72" text-anchor="middle" font-family="monospace" fill="#222">FD</text>
+  <rect x="610" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="625" y="72" text-anchor="middle" font-family="monospace" fill="#222">…</text>
+  <rect x="640" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="655" y="72" text-anchor="middle" font-family="monospace" fill="#222">03</text>
+  <rect x="670" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="685" y="72" text-anchor="middle" font-family="monospace" fill="#222">02</text>
+  <rect x="700" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="715" y="72" text-anchor="middle" font-family="monospace" fill="#222">01</text>
+  <rect x="730" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="745" y="72" text-anchor="middle" font-family="monospace" fill="#222">00</text>
+  <rect x="760" y="50" width="30" height="34" fill="#cfe3ff" stroke="#333"/><text x="775" y="72" text-anchor="middle" font-family="monospace" fill="#222">00</text>
+  <text x="480" y="104" fill="#333">トレーラ: 01、FF〜00 の 256 バイト、終わりの 00</text>
+  <path d="M565,48 C605,10 755,10 775,46" fill="none" stroke="#c33" stroke-width="1.5" marker-end="url(#a)"/>
+  <g fill="#222">
+    <text x="20" y="150">XMP を知らないデコーダは、XMP の各バイトをサブブロックの長さと見て、その分だけ飛びながら進む。</text>
+    <text x="20" y="172">UTF-8 の XMP には 00 が無いので途中では止まらず、いずれトレーラのどこかのバイトに着地する。</text>
+    <text x="20" y="194">トレーラの値は位置ごとに 1 ずつ減り、着地したバイトの値だけ飛ぶと終わりの 00 まで進む (赤い矢印は FE に着地した例)。</text>
+  </g>
+  <text x="20" y="260" fill="#555">出典: XMP Specification Part 3, 1.1.2 GIF。IO_GIF はこの部分もサブブロックとして読み、ApplicationData に入れる</text>
+</svg>

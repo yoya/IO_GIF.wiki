@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" width="800" height="310" font-family="sans-serif" font-size="12">
+  <rect width="800" height="310" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">ブロックの先頭のバイトと、拡張のラベル (21 の次の 1 バイト) の空間</text>
+  <text x="20" y="59" font-weight="bold" fill="#222">ブロックの先頭</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="130" y="40" width="200" height="28" fill="#fde3c0"/>
+    <rect x="345" y="40" width="200" height="28" fill="#cfe3ff"/>
+    <rect x="560" y="40" width="200" height="28" fill="#eeeeee"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="230" y="59"><tspan font-family="monospace">21</tspan> 拡張の始まり (!)</text>
+    <text x="445" y="59"><tspan font-family="monospace">2C</tspan> 画像 (,)</text>
+    <text x="660" y="59"><tspan font-family="monospace">3B</tspan> 終端 (;)</text>
+  </g>
+  <text x="20" y="94" fill="#555">ほかの値はどのブロックにも割り当てられていない。IO_GIF は例外を投げる</text>
+  <text x="20" y="114" font-weight="bold" fill="#222">拡張のラベル</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20"  y="124" width="380" height="56" fill="#d6f0d0"/>
+    <rect x="400" y="124" width="290" height="56" fill="#cfe3ff"/>
+    <rect x="690" y="124" width="90"  height="56" fill="#e3d6f5"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="210" y="146" font-weight="bold">00〜7F 描画ブロック</text>
+    <text x="545" y="146" font-weight="bold">80〜F9 制御ブロック</text>
+    <text x="735" y="146" font-weight="bold">FA〜FF</text>
+    <text x="210" y="168">画面に描く</text>
+    <text x="545" y="168">次の描画ブロックに効く</text>
+    <text x="735" y="168">特殊用途</text>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#555">
+    <text x="22" y="196">00</text><text x="384" y="196">7F</text><text x="402" y="196">80</text><text x="672" y="196">F9</text>
+  </g>
+  <g fill="#222" font-size="12">
+    <text x="30" y="226"><tspan font-family="monospace">01</tspan> Plain Text</text>
+    <text x="545" y="226"><tspan font-family="monospace">F9</tspan> Graphic Control</text>
+    <text x="690" y="226"><tspan font-family="monospace">FE</tspan> Comment</text>
+    <text x="690" y="246"><tspan font-family="monospace">FF</tspan> Application</text>
+  </g>
+  <text x="20" y="284" fill="#333">定義済みのラベルは 4 つだけ。知らないラベルの拡張も、大きさとサブブロックの長さで読み飛ばせる</text>
+</svg>
